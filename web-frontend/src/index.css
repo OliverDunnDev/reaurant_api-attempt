@@ -1,0 +1,137 @@
+/* index.css */
+
+/* Theme variables */
+:root {
+  --color-bg: #111827; /* dark gray background */
+  --color-bg-alt: #1f2937; /* slightly lighter gray */
+  --color-user: #facc15; /* yellow */
+  --color-bot: #374151; /* medium gray */
+  --color-text: #ffffff;
+  --color-text-dark: #000000;
+  --radius: 0.5rem;
+  --padding: 0.5rem;
+  --max-msg-width: 75%;
+}
+
+/* App layout */
+body {
+  background: radial-gradient(circle at top, var(--color-bg-alt), var(--color-bg));
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text);
+  margin: 0;
+  height: 100vh;
+}
+
+/* Chat container */
+.chat-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Messages area */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Message bubbles */
+.message-bubble {
+  max-width: var(--max-msg-width);
+  padding: var(--padding);
+  border-radius: var(--radius);
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+.message-user {
+  align-self: flex-end;
+  background: var(--color-user);
+  color: var(--color-text-dark);
+}
+
+.message-bot {
+  align-self: flex-start;
+  background: var(--color-bot);
+}
+
+/* Input area */
+.input-area {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--color-bg-alt);
+}
+
+.input-box {
+  flex: 1;
+  padding: var(--padding);
+  border-radius: var(--radius);
+  background: #374151;
+  color: var(--color-text);
+  resize: none;
+  border: none;
+}
+
+.input-box:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-user);
+}
+
+.send-btn {
+  background: var(--color-user);
+  color: var(--color-text-dark);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.send-btn:hover {
+  background: #fde047; /* lighter yellow */
+}
+
+.send-btn:active {
+  transform: scale(0.97);
+}
+
+/* Bot typing animation */
+.typing::after {
+  content: '.';
+  animation: dots 1.2s infinite;
+}
+
+@keyframes dots {
+  0% { content: '.'; }
+  33% { content: '..'; }
+  66% { content: '...'; }
+  100% { content: '.'; }
+}
+
+/* Message animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
